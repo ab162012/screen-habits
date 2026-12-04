@@ -952,19 +952,29 @@ section {
   padding: 32px 24px;
 }
 
+/* The proof number, blown up — the number is the visual now. */
+.home-hero-proof-num {
+  font-size: clamp(72px, 9vw, 120px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ocean);
+  text-align: center;
+}
+
+.home-hero-proof-unit {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ocean-mid);
+  text-align: center;
+}
+
 .home-hero-proof-line {
   font-size: 20px;
   font-weight: 800;
   line-height: 1.3;
   color: var(--ocean);
-  text-align: center;
-}
-
-.home-hero-proof-caption {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--slate);
   text-align: center;
 }
 
@@ -1920,8 +1930,8 @@ section {
 }
 
 
-/* Calculator — one interactive piece. The card is a split now:
-   controls and result on the left, the dots grid on the right. */
+/* Calculator — one interactive piece. One column: controls on top,
+   the big result number below — the number is the visual. */
 .calculator-section {
   display: flex;
   flex-direction: column;
@@ -1932,24 +1942,9 @@ section {
   border-radius: var(--radius-xl);
   padding: 32px;
   width: 100%;
-}
-
-.calculator-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.calculator-col-controls {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.calculator-col-grid {
-  min-width: 0;
+  gap: 32px;
 }
 
 .calculator-controls {
@@ -2023,12 +2018,14 @@ section {
 .calculator-result {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  justify-content: center;
+  gap: 16px;
   flex-wrap: wrap;
+  text-align: center;
 }
 
 .calculator-days {
-  font-size: clamp(56px, 8vw, 80px);
+  font-size: clamp(72px, 12vw, 120px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -2040,22 +2037,8 @@ section {
   font-weight: 600;
   line-height: 1.5;
   color: var(--slate);
-  text-align: left;
-  max-width: 320px;
-}
-
-.calculator-grid-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: center;
-}
-
-.calculator-legend {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--slate);
+  text-align: center;
+  max-width: 420px;
 }
 
 /* Section 06 — the one dark band on the home page (besides nav +
@@ -2201,12 +2184,7 @@ section {
     justify-content: center;
   }
 
-  /* The calculator split stacks — controls on top, grid below. */
-  .calculator-split {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
+  /* The calculator result stays centred on small screens. */
   .calculator-result {
     justify-content: center;
   }

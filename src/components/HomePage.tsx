@@ -5,7 +5,6 @@ import { PillButton } from './PillButton';
 import { ArticleCard } from './ArticleCard';
 import { Reveal } from './Reveal';
 import { NewsletterSignup } from './NewsletterSignup';
-import { DotsGrid } from './DotsGrid';
 import { ScreenTimeCalculator } from './ScreenTimeCalculator';
 
 interface HomePageProps {
@@ -72,7 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="home-page">
       {/* 1. Hero — a real banner: a wash band, split in two. Left, the
           pitch (headline, slogan, subline, actions, belief). Right,
-          the proof — the dots grid as a card, not a footnote. */}
+          the proof — the number as big type, not a picture. */}
       <section className="home-hero" aria-labelledby="hero-title">
         <div className="home-hero-copy">
           <span className="home-hero-chip">Healthy habits in a digital world</span>
@@ -106,19 +105,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        {/* Hero proof — the campaign's own number, as a picture, not a
-            slogan. 4 hours a day is 61 days a year; every square is
-            one day. */}
+        {/* Hero proof — the campaign's own number, as big type, not
+            a picture. 4 hours a day is 61 days a year; the number
+            itself is the proof. */}
         <div className="home-hero-proof">
-          <p className="home-hero-proof-line">
-            <strong>4 hours a day = 61 days a year.</strong>
+          <p className="home-hero-proof-num" aria-label="61 days a year">
+            61
           </p>
-          <DotsGrid
-            filled={61}
-            size="sm"
-            label="61 of 365 squares filled — 61 days of the year on a screen"
-          />
-          <p className="home-hero-proof-caption">Each square = 1 day of your year.</p>
+          <p className="home-hero-proof-unit">days a year</p>
+          <p className="home-hero-proof-line">
+            4 hours a day — on a screen.
+          </p>
         </div>
       </section>
 
@@ -196,8 +193,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </Reveal>
 
       {/* 4. The maths — one interactive piece: how many days is your
-          screen time? The calculator card is a split now — controls
-          and result on the left, the dots grid on the right. */}
+          screen time? The calculator card is one column now —
+          controls on top, the big result number below. */}
       <Reveal>
         <section className="calculator-section" aria-labelledby="calculator-title">
           <header className="home2-head">
@@ -206,8 +203,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               How many days is your screen time?
             </h2>
             <p className="home2-intro">
-              Move the slider to your usual day. The grid fills in — one
-              square for every full day of the year your screens take.
+              Move the slider to your usual day. The big number is how
+              many full days of your year your screens take.
             </p>
           </header>
           <ScreenTimeCalculator />
